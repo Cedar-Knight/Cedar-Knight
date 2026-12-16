@@ -12,24 +12,19 @@
 
 <br>
 
-### Night Relay &nbsp; / &nbsp; <sub>CEDAR STATION</sub>
+<div align="center">
 
-A pilot is looking for the runway. **Light all six lamps.**
+<sub>MINI GAME　 /　 01</sub>
 
-Pick a letter to flip its lamp and its immediate neighbours. **●** on &nbsp; **○** off
+### [Play Canopy ↗](https://cedar-knight.github.io/Cedar-Knight/)
 
-| ● | ○ | ● | ○ | ● | ○ |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| [**A**](https://github.com/Cedar-Knight/Cedar-Knight/blob/main/relay/16.md) | [**B**](https://github.com/Cedar-Knight/Cedar-Knight/blob/main/relay/12.md) | [**C**](https://github.com/Cedar-Knight/Cedar-Knight/blob/main/relay/1b.md) | [**D**](https://github.com/Cedar-Knight/Cedar-Knight/blob/main/relay/09.md) | [**E**](https://github.com/Cedar-Knight/Cedar-Knight/blob/main/relay/2d.md) | [**F**](https://github.com/Cedar-Knight/Cedar-Knight/blob/main/relay/25.md) |
+Slide in six directions. Merge matching tiles. Can you reach **1,536**?
 
-<details>
-<summary>Need a hint?</summary>
+<kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd>　·　<kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>　or swipe
 
-Try <kbd>C</kbd>. You can finish in 3 moves from here.
+</div>
 
-</details>
-
-[Dusk · par 3](https://github.com/Cedar-Knight/Cedar-Knight/blob/main/relay/15.md) &nbsp; · &nbsp; [Fog · par 4](https://github.com/Cedar-Knight/Cedar-Knight/blob/main/relay/3e.md) &nbsp; · &nbsp; [Midnight · par 6](https://github.com/Cedar-Knight/Cedar-Knight/blob/main/relay/21.md)
+<br>
 
 ### Selected work
 

@@ -14,7 +14,7 @@
 
 <div align="center">
 
-<img src="arcade.svg" width="540" alt="Automated number merge replay">
+<img src="arcade.svg" width="380" alt="2048 · automated game replay">
 
 </div>
 

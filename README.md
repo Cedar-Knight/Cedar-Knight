@@ -1,7 +1,5 @@
 <div align="center">
 
-<sub>ＦＲＯＮＴＩＥＲ　 ＢＵＩＬＤＥＲ</sub>
-
 # Cedar-Knight
 
 *I build tools for studying and explore how robots might observe the natural world.*

@@ -6,8 +6,6 @@
 
 </div>
 
-## Flagship projects
-
 ### 01　Village Defender
 <sub>MINECRAFT　 /　 AUTONOMOUS AGENTS</sub>
 

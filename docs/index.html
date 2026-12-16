@@ -1,0 +1,91 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Canopy · Cedar-Knight</title>
+<style>
+body{margin:auto;background:#0b1918;color:#f5ecd6;font:16px system-ui;max-width:480px;padding:16px;text-align:center}
+header,footer{display:flex;justify-content:space-between;align-items:center}header,a,small{color:#9fbeb2;font:12px monospace;letter-spacing:1px}a{text-decoration:none}h1{font:italic 48px Georgia;margin:10px 0}b{font:bold 21px monospace;color:#f9c784}p{margin:6px auto 14px;font-size:14px}
+#grid{position:relative;width:min(100%,52vh);aspect-ratio:1.08;margin:auto;touch-action:none;user-select:none}
+.cell{position:absolute;width:19%;aspect-ratio:.866;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;transform:translate(-50%,-50%);font:bold clamp(14px,4.6vw,24px) monospace;color:#102622}
+.pop{animation:rise .18s ease-out}@keyframes rise{from{transform:translate(-50%,-50%) scale(.8);opacity:.5}}
+button{border:1px solid #41605b;background:#142d2a;color:inherit;font:16px system-ui;border-radius:12px;min-height:42px;cursor:pointer;padding:6px 12px}button:hover{background:#30514a}button:disabled{opacity:.45}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:280px;margin:12px auto}nav button{font:21px monospace}small{letter-spacing:0}footer{margin:16px auto}#msg{color:#ffd494;min-height:20px}
+</style>
+<header><a href="https://github.com/Cedar-Knight">← CEDAR-KNIGHT</a> SIX DIRECTIONS</header>
+<h1>Canopy</h1>
+<p>Slide the grove. Match equal numbers to grow a 1536.</p>
+<small>SCORE </small><b id="score">0</b>　<small>BEST </small><b id="best">0</b>
+<div id="grid" aria-label="Hexagonal game board"></div>
+<div id="msg" role="status"></div>
+<nav></nav>
+<small>Swipe on the board or use Q W E / A S D</small>
+<footer><button id="undo">Undo</button><button id="reset">New grove</button></footer>
+<script>
+const cells=[],dirs=[[0,-1],[1,-1],[1,0],[0,1],[-1,1],[-1,0]]
+for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)if(Math.abs(x+y)<=2)cells.push([x,y])
+const at=(x,y)=>cells.findIndex(([u,v])=>x===u&&y===v)
+const lanes=dirs.map(([dx,dy])=>cells.filter(([x,y])=>at(x+dx,y+dy)<0).map(([x,y])=>{
+ let line=[]
+ while(at(x,y)>=0){line.push(at(x,y));x-=dx;y-=dy}
+ return line
+}))
+function slide(board,k){
+ let out=board.map(()=>0),gain=0
+ for(let line of lanes[k]){
+  let nums=line.map(i=>board[i]).filter(Boolean),j=0
+  for(let i=0;i<nums.length;i++){
+   let v=nums[i]
+   if(v===nums[i+1]){v*=2;gain+=v;i++}
+   out[line[j++]]=v
+  }
+ }
+ return {out,gain,changed:out.some((v,i)=>v!==board[i])}
+}
+const el=id=>document.getElementById(id)
+let board,score,best=0,prev,origin
+try{best=Number(localStorage.canopyBest)||0}catch{}
+const tiles=cells.map(([x,y])=>{
+ let t=document.createElement('div')
+ t.style.left=50+19.8*(x+y/2)+'%'
+ t.style.top=50+18.5*y+'%'
+ el('grid').append(t);return t
+})
+function spawn(){
+ let empty=board.flatMap((v,i)=>v?[]:[i])
+ board[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<.88?3:6
+}
+function draw(){
+ tiles.forEach((t,i)=>{
+  let v=board[i],n=v?1+Math.log2(v/3):0
+  t.className='cell'
+  if(v&&t.textContent!==String(v)){void t.offsetWidth;t.classList.add('pop')}
+  t.textContent=v||''
+  t.style.background=['#1c3532','#c3ddc7','#89c7ab','#4bb79e','#e7e3ab','#f5c778','#f69962','#f07756','#d6b4ef','#adacff','#fff4c0'][Math.min(n,10)]
+ })
+ best=Math.max(best,score)
+ try{localStorage.canopyBest=best}catch{}
+ el('score').textContent=score;el('best').textContent=best
+ el('undo').disabled=!prev
+ el('msg').textContent=!dirs.some((_,i)=>slide(board,i).changed)?'No moves left · Undo or start again':Math.max(...board)>=1536?'Canopy complete! Keep growing.':''
+}
+function start(){board=cells.map(()=>0);score=0;prev=null;spawn();spawn();spawn();draw()}
+function move(k){
+ let {out,gain,changed}=slide(board,k)
+ if(!changed)return
+ prev={board,score};board=out;score+=gain;spawn();draw()
+}
+el('undo').onclick=()=>{if(prev){({board,score}=prev);prev=null;draw()}}
+el('reset').onclick=()=>{if(!score||confirm('Start a new grove?'))start()}
+const keys={q:0,w:1,e:2,a:5,s:4,d:3,arrowleft:5,arrowright:2,arrowup:1,arrowdown:4}
+for(let c of 'qweasd'){
+ let btn=document.createElement('button')
+ btn.textContent=c.toUpperCase()+' '+'↖↗→↘↙←'[keys[c]]
+ btn.onclick=()=>move(keys[c]);document.querySelector('nav').append(btn)
+}
+onkeydown=e=>{let k=keys[e.key.toLowerCase()];if(Number.isInteger(k)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();move(k)}}
+el('grid').onpointerdown=e=>{origin=[e.clientX,e.clientY];e.currentTarget.setPointerCapture(e.pointerId)}
+el('grid').onpointercancel=()=>origin=null
+el('grid').onpointerup=e=>{
+ if(!origin)return
+ let x=e.clientX-origin[0],y=e.clientY-origin[1];origin=null
+ if(Math.hypot(x,y)>18)move((Math.round(Math.atan2(y,x)*3/Math.PI)+8)%6)
+}
+start()
+</script></html>

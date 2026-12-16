@@ -14,13 +14,7 @@
 
 <div align="center">
 
-<sub>MINI GAME　 /　 01</sub>
-
-### [Play Canopy ↗](https://cedar-knight.github.io/Cedar-Knight/)
-
-Slide in six directions. Merge matching tiles. Can you reach **1,536**?
-
-<kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd>　·　<kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>　or swipe
+<img src="arcade.svg" width="540" alt="Automated number merge replay">
 
 </div>
 

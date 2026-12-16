@@ -1,29 +1,40 @@
-![Cedar-Knight · Frontier Builder](banner.svg)
+<div align="center">
 
-I write software for the details that are easy to miss. A diagram below the last line of a maths question. A page break lost in a browser preview. An ant that crosses a threshold twice.
+<sub>ＦＲＯＮＴＩＥＲ　 ＢＵＩＬＤＥＲ</sub>
 
-## Selected work
+# Cedar-Knight
 
-### [Questions Capture](https://github.com/Cedar-Knight/questions-capture) &nbsp; · &nbsp; Python
+*I build tools for studying and explore how robots might observe the natural world.*
 
-**Where does a question end?** The last line of text can leave a whole diagram behind. This tool reads the PDF text layer to find each STEP question, strips page furniture and keeps vector drawings in the final crop.
+<kbd>Python</kbd> &nbsp; <kbd>TypeScript</kbd> &nbsp; <kbd>C#</kbd>
 
-[Read the extraction code](https://github.com/Cedar-Knight/questions-capture/blob/master/src/v3.py) &nbsp; ↗ &nbsp; [Browse the output](https://github.com/Cedar-Knight/questions-capture/tree/master/step_output)
+</div>
 
-### [Nest](https://github.com/Cedar-Knight/Nest) &nbsp; · &nbsp; Robotics research design
+<br>
 
-**Can worker ants reveal a hidden entrance?** The study proposes a testable rule for a candidate entrance — five confirmed crossings in three minutes. The Python scripts check that rule against public field data. Indoor validation remains open.
+```text
+workspace
+├── tools       /  documents & learning
+├── prototypes  /  interactive systems
+└── research    /  robotics & animal behaviour
+```
 
-[Inspect the cross-check](https://github.com/Cedar-Knight/Nest/blob/main/docs/research/scripts/ant_entry_crosscheck.py)
+### Selected work
 
-### [DocuFlow](https://github.com/Cedar-Knight/DocuFlow) &nbsp; · &nbsp; TypeScript / Open-source fork
+**01** &nbsp; [**Questions Capture**](https://github.com/Cedar-Knight/questions-capture) &nbsp; · &nbsp; <sub>STUDY TOOL</sub>
 
-**How much of a Word page survives in the browser?** My patch adjusts page width, font fallbacks and how the preview clears the previous document before rendering the next one.
+Turn a STEP maths paper into individual questions you can practise one at a time.
 
-[Review the patch](https://github.com/Cedar-Knight/DocuFlow/commit/d449d649aec455813212357a76c81c4b83e04658)
+---
 
-### [Negotiate with the Grants](https://github.com/Cedar-Knight/negotiate-with-the-grants) &nbsp; · &nbsp; Unity / C#
+**02** &nbsp; [**Nest**](https://github.com/Cedar-Knight/Nest) &nbsp; · &nbsp; <sub>RESEARCH DESIGN</sub>
 
-A collaborative first-person prototype. The interaction code connects what the player faces to what they can activate in the scene.
+Could a small robot find where ants enter a room by watching their movements?
 
-[Explore the interaction scripts](https://github.com/Cedar-Knight/negotiate-with-the-grants/tree/main/Assets/Scripts)
+<br>
+
+<div align="center">
+
+[Browse all repositories ↗](https://github.com/Cedar-Knight?tab=repositories)
+
+</div>

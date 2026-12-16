@@ -2,38 +2,43 @@
 
 # Cedar-Knight
 
-*I build tools for studying and explore how robots might observe the natural world.*
-
-<kbd>Python</kbd> &nbsp; <kbd>TypeScript</kbd> &nbsp; <kbd>C#</kbd>
+*I build game agents, run traffic simulations and design tools for sharing knowledge.*
 
 </div>
 
-<br>
+## Flagship projects
 
-<div align="center">
+### 01　Village Defender
+<sub>MINECRAFT　 /　 AUTONOMOUS AGENTS</sub>
 
-<img src="arcade.svg" width="380" alt="2048 · automated game replay">
+An agent that remembers village routes and protects villagers during attacks. Across 12 simulated zombie attacks from two directions in four held-out villages, **all 108 villagers survived**.
 
-</div>
+### 02　Tidal Lane
+<sub>CITIES: SKYLINES　 /　 COMPUTER VISION</sub>
 
-<br>
+A camera watches traffic and a movable divider shifts a lane toward the busier side. Across 10 matched peak trials on a test road, **mean travel time fell 31%** compared with fixed lanes, mostly from shorter waits to enter.
 
-### Selected work
+### 03　OpenDesk
+<sub>PRODUCT DESIGN　 /　 VUE</sub>
 
-**01** &nbsp; [**Questions Capture**](https://github.com/Cedar-Knight/questions-capture) &nbsp; · &nbsp; <sub>STUDY TOOL</sub>
+A community prototype for sharing knowledge. Explore discussions, search for a question and write a response in the same workspace.
 
-Turn a STEP maths paper into individual questions you can practise one at a time.
+## More projects
 
----
-
-**02** &nbsp; [**Nest**](https://github.com/Cedar-Knight/Nest) &nbsp; · &nbsp; <sub>RESEARCH DESIGN</sub>
-
-Could a small robot find where ants enter a room by watching their movements?
-
-<br>
+| Project | Focus |
+| :--- | :--- |
+| [**Night Arachnid Exterminator**](https://github.com/Cedar-Knight/night-arachnid-exterminator) | Wi-Fi control and walking sequences for an eight-servo quadruped. |
+| [**Questions Capture**](https://github.com/Cedar-Knight/questions-capture) | Split STEP maths papers into individual questions while keeping diagrams intact. |
+| [**Nest**](https://github.com/Cedar-Knight/Nest) | A robotics study design for finding hidden entrances by following worker ants. |
+| [**Negotiate with the Grants**](https://github.com/Cedar-Knight/negotiate-with-the-grants) | A collaborative first-person Unity prototype with object interactions and audio cues. |
+| [**DocuFlow**](https://github.com/Cedar-Knight/DocuFlow) | Improvements to Word document previews in an open-source fork. |
 
 <div align="center">
 
 [Browse all repositories ↗](https://github.com/Cedar-Knight?tab=repositories)
+
+<br>
+
+<img src="arcade.svg" width="380" alt="2048 · automated game replay">
 
 </div>
